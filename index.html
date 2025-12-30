@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Run GitHub Action</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Serif:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">Octopii Builder</p>
+        <h1>Generate a customer app</h1>
+        <p class="lead">
+          Provide the inputs below to generate a customized Octopii customer app.
+          The request is sent to GitHub with light normalization for base URL and
+          color.
+        </p>
+      </header>
+
+      <section class="card">
+        <div class="section-title">
+          <h2>Octopii customer app inputs</h2>
+          <p>Links can be normal URLs or Google Drive share links.</p>
+        </div>
+        <div class="grid two">
+          <label>
+            <span>GitHub token (repo access)</span>
+            <input id="token" type="password" placeholder="ghp_************************" required />
+          </label>
+          <label>
+            <span>Package name (Android bundle id)</span>
+            <input id="packageName" type="text" placeholder="com.octopii.soulloumge" required />
+          </label>
+          <label>
+            <span>App name (display label)</span>
+            <input id="appName" type="text" placeholder="Soul Loumge" required />
+          </label>
+          <label>
+            <span>Base URL (e.g. subdomain)</span>
+            <input id="baseUrl" type="text" placeholder="soul-loumge.octopii.cloud" required />
+          </label>
+          <label>
+            <span>Primary color (hex)</span>
+            <input id="primaryColor" type="text" placeholder="#dfb482" required />
+          </label>
+          <label>
+            <span>Logo (URL or base64)</span>
+            <input id="logo" type="text" placeholder="https://drive.google.com/uc?export=download&id=..." required />
+          </label>
+          <label>
+            <span>App icon (URL or base64)</span>
+            <input id="appIcon" type="text" placeholder="https://drive.google.com/uc?export=download&id=..." required />
+          </label>
+        </div>
+        <div class="actions">
+          <button id="submitBtn" class="primary" type="button">Run action</button>
+          <button id="resetBtn" class="ghost" type="button">Reset</button>
+        </div>
+      </section>
+
+      <section class="card split">
+        <div>
+          <div class="section-title">
+            <h2>Request preview</h2>
+            <p>Preview of the JSON payload.</p>
+          </div>
+          <pre id="payloadPreview" class="code">{}</pre>
+        </div>
+        <div>
+          <div class="section-title">
+            <h2>Status</h2>
+            <p>Live feedback from the dispatch call.</p>
+          </div>
+          <div id="status" class="status idle">Waiting for input.</div>
+        </div>
+      </section>
+
+      <footer class="footnote">
+        <p>
+          This page calls the GitHub API directly from your browser. Use a token
+          with repo access and avoid sharing it.
+        </p>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
