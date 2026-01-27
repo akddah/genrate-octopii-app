@@ -199,6 +199,33 @@ button:active {
   background: #fff;
 }
 
+small.hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+small.hint code {
+  font-size: 11px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: rgba(26, 29, 33, 0.08);
+}
+
+.info-icon {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  margin-right: 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: #fff;
+}
+
 .status.idle {
   color: var(--muted);
   border-color: var(--border);
