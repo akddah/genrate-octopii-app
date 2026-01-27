@@ -1,1 +1,0 @@
-# genrate-octopii-app

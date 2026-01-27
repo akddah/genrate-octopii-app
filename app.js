@@ -9,19 +9,11 @@ const FIXED_EVENT_TYPE = "customization";
 
 const fields = {
   token: document.getElementById("token"),
-  packageName: document.getElementById("packageName"),
+  domain: document.getElementById("domain"),
   appName: document.getElementById("appName"),
-  baseUrl: document.getElementById("baseUrl"),
   primaryColor: document.getElementById("primaryColor"),
   logo: document.getElementById("logo"),
   appIcon: document.getElementById("appIcon"),
-};
-
-const normalizeBaseUrl = (value) => {
-  const trimmed = value.trim();
-  if (!trimmed) return trimmed;
-  if (/^https?:\/\//i.test(trimmed)) return trimmed;
-  return `https://${trimmed}`;
 };
 
 const normalizeColor = (value) => {
@@ -40,19 +32,16 @@ const normalizeDriveLink = (value) => {
   return trimmed;
 };
 
-const buildPayload = () => {
-  return {
-    event_type: FIXED_EVENT_TYPE,
-    client_payload: {
-      package_name: fields.packageName.value.trim(),
-      app_name: fields.appName.value.trim(),
-      baseUrl: normalizeBaseUrl(fields.baseUrl.value),
-      primary_color: normalizeColor(fields.primaryColor.value),
-      logo: normalizeDriveLink(fields.logo.value),
-      app_icon: normalizeDriveLink(fields.appIcon.value),
-    },
-  };
-};
+const buildPayload = () => ({
+  event_type: FIXED_EVENT_TYPE,
+  client_payload: {
+    domain: fields.domain.value.trim(),
+    app_name: fields.appName.value.trim(),
+    primary_color: normalizeColor(fields.primaryColor.value),
+    logo: normalizeDriveLink(fields.logo.value),
+    app_icon: normalizeDriveLink(fields.appIcon.value),
+  },
+});
 
 const updatePreview = () => {
   const payload = buildPayload();
@@ -65,11 +54,26 @@ const setStatus = (message, state = "idle") => {
 };
 
 const validate = () => {
-  for (const key of Object.keys(fields)) {
-    if (!fields[key].value.trim()) {
-      setStatus(`Missing value: ${fields[key].previousElementSibling.textContent}.`, "error");
+  const requiredFields = [
+    fields.token,
+    fields.domain,
+    fields.appName,
+    fields.primaryColor,
+    fields.logo,
+    fields.appIcon,
+  ];
+
+  for (const field of requiredFields) {
+    if (!field.value.trim()) {
+      setStatus(`Missing value: ${field.previousElementSibling.textContent}.`, "error");
       return false;
     }
+  }
+
+  const domainValue = fields.domain.value.trim();
+  if (/\s/.test(domainValue)) {
+    setStatus("Domain cannot contain spaces.", "error");
+    return false;
   }
 
   return true;
